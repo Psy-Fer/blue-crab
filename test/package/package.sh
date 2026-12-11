@@ -100,6 +100,8 @@ cp -r ${SRC_DIR}/docs python || die "docs copy failed"
 cp ${SRC_DIR}/test/package/${TOOL} python || die "script copy failed"
 cp ${SRC_DIR}/LICENSE python || die "license copy failed"
 cp ${SRC_DIR}/README.md python || die "readme copy failed"
+# keep the repo layout so the README link to scripts/realtime-p2s/ resolves in the tarball
+mkdir -p python/scripts && cp -r ${SRC_DIR}/scripts/realtime-p2s python/scripts/ || die "realtime-p2s copy failed"
 
 if [ "${SRC_DIR}" == "${TOOL}" ]; then
     rm -rf ${TOOL} || die "remove cloned dir failed"
