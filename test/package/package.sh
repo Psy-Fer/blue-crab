@@ -67,7 +67,8 @@ VERSION=$(pip show ${TOOL} | awk '/^Version:/ {print $2}')
 test -z "${VERSION}" && die "could not determine installed ${TOOL} version"
 echo "installed ${TOOL} version: ${VERSION}"
 
-find ./ -name __pycache__ -type d -prune -exec rm -rf {} + || die "removing pycache failed"
+# only the dirs that get packaged: the docker build runs from / and must not walk /proc
+find ${PY_VENV} python -name __pycache__ -type d -prune -exec rm -rf {} + || die "removing pycache failed"
 mv ${PY_VENV}/bin/${TOOL} python/bin/ || die "moving ${TOOL} to bin failed"
 cp -r ${PY_VENV}/lib/${PYTHON_VERSION}/site-packages/* python/lib/${PYTHON_VERSION}/site-packages/ || die "copying site-packages failed"
 
