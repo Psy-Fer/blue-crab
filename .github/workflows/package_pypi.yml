@@ -64,7 +64,7 @@ jobs:
   # 0.3.28 (and has no sdist), so pod5>=0.3.35 cannot be installed there
 
   build-package-macos-arm64:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
         with:

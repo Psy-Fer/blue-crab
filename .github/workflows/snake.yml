@@ -85,19 +85,24 @@ jobs:
   #     run:  pip3 install . && blue-crab --help
   #   - name: test
   #     run: test/test.sh
-  os_x_14:
-    name: macos-14
-    runs-on: macos-14
+  # macos-14 runner image was retired by GitHub on 2026-11-02
+  os_x_26:
+    name: macos-26
+    runs-on: macos-26
     steps:
     - uses: actions/checkout@v2
       with:
         submodules: recursive
+    # pin python: homebrew's python3 moves ahead of what lib_pod5 ships wheels for (cp310-cp314)
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.14'
     - name: install packages
-      run: pip3 install --break-system-packages numpy
+      run: pip3 install numpy
     - name: slow5lib
-      run: git clone https://github.com/hasindu2008/slow5lib && cd slow5lib  && pip3 install --break-system-packages . && cd ..
+      run: git clone https://github.com/hasindu2008/slow5lib && cd slow5lib  && pip3 install . && cd ..
     - name: install
-      run:  pip3 install --break-system-packages . && blue-crab --help
+      run:  pip3 install . && blue-crab --help
     - name: test
       run: test/test.sh
   os_x_15:
@@ -107,11 +112,15 @@ jobs:
     - uses: actions/checkout@v2
       with:
         submodules: recursive
+    # pin python: homebrew's python3 moves ahead of what lib_pod5 ships wheels for (cp310-cp314)
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.14'
     - name: install packages
-      run: pip3 install --break-system-packages numpy
+      run: pip3 install numpy
     - name: slow5lib
-      run: git clone https://github.com/hasindu2008/slow5lib && cd slow5lib  && pip3 install --break-system-packages . && cd ..
+      run: git clone https://github.com/hasindu2008/slow5lib && cd slow5lib  && pip3 install . && cd ..
     - name: install
-      run:  pip3 install --break-system-packages . && blue-crab --help
+      run:  pip3 install . && blue-crab --help
     - name: test
       run: test/test.sh
